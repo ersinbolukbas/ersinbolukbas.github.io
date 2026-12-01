@@ -34,7 +34,8 @@ const APPS = [
     countries: ["Spain", "Italy", "United Kingdom", "Denmark", "France", "Portugal"],
     features: [
       "Nearby stations sorted by distance or by price, with the cheapest one highlighted",
-      "A map with a price tag on every station",
+      "A map with a price tag on every station, and a search by town or address",
+      "Share a station and its price with one tap",
       "Station details: address, opening hours and the price of every fuel sold there",
       "Directions in Google Maps, Apple Maps, Waze or TomTom",
       "Favorites, and optional alerts when a favorite station lowers its price",
