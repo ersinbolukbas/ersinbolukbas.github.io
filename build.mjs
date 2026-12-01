@@ -22,6 +22,9 @@ const APPS = [
     title: "TankCompass",
     appId: "com.tankcompass.app",
     appStoreUrl: "https://apps.apple.com/nl/app/tankcompass-fuel-prices/id6814000754",
+    // App Store countries it's available in: other country links (and one without a country) are a 404.
+    // Add a country here once its link opens.
+    appStoreCountries: ["es", "it", "gb", "dk", "fr", "nl", "tr"],
     color: "#1B4A73",
     tagline: "The cheapest fuel near you.",
     about: [
@@ -461,6 +464,46 @@ ${a.sources.map(([country, label, url]) => `        <li><strong>${esc(country)}:
     </section>
     <p class="center"><a class="text-link" href="privacy/">Privacy policy for ${esc(a.title)}</a></p>
   </main>`,
+  });
+}
+
+// ---------- TankCompass "get the app" link, sent with every station shared from the app ----------
+// Opens the right store for whoever taps it; a computer gets the app's page. "?c=es" is the station's country, used for
+// the App Store when the phone's own region isn't one the app is available in.
+{
+  const a = APPS.find((x) => x.slug === "tankcompass");
+  page({
+    path: `${a.slug}/get`,
+    title: `Get ${a.title}`,
+    description: `${a.title}: ${a.tagline} Free for Android and iPhone.`,
+    accent: a.color,
+    body: (up) => `  <main class="game-page">
+    <section class="game-hero">
+      <img class="logo big" src="${up}assets/logos/${a.slug}.png" width="140" height="140" alt="${esc(a.name)} logo">
+      <div>
+        <h1>${esc(a.title)}</h1>
+        <p class="tagline">${esc(a.tagline)}</p>
+        <div class="card-actions">${appStoreButtons(a)}</div>
+      </div>
+    </section>
+  </main>
+  <script>
+    (function () {
+      var ua = navigator.userAgent;
+      if (/Android/i.test(ua)) {
+        location.replace("${playUrl(a)}");
+      } else if (/iPhone|iPad|iPod/i.test(ua)) {
+        var available = ${JSON.stringify(a.appStoreCountries)};
+        var region = ((navigator.language || "").split("-")[1] || "").toLowerCase();
+        var station = (new URLSearchParams(location.search).get("c") || "").toLowerCase();
+        var country = [region, station].filter(function (c) { return available.indexOf(c) !== -1; })[0];
+        var url = "${a.appStoreUrl}";
+        location.replace(country ? url.replace("/nl/", "/" + country + "/") : url);
+      } else {
+        location.replace("../");
+      }
+    })();
+  </script>`,
   });
 }
 

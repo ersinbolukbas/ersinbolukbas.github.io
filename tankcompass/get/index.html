@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Get TankCompass</title>
+  <meta name="description" content="TankCompass: The cheapest fuel near you. Free for Android and iPhone.">
+  <link rel="canonical" href="https://ersinbolukbas.github.io/tankcompass/get/">
+  <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../../styles.css">
+</head>
+<body style="--accent: #1B4A73">
+  <header class="site-header">
+    <a class="brand" href="../../"><span class="brand-mark">E&amp;B</span><span>E&amp;B Software</span></a>
+    <nav><a href="../../#apps">Apps</a><a href="../../#games">Games</a><a href="../../#contact">Contact</a></nav>
+  </header>
+  <main class="game-page">
+    <section class="game-hero">
+      <img class="logo big" src="../../assets/logos/tankcompass.png" width="140" height="140" alt="TankCompass logo">
+      <div>
+        <h1>TankCompass</h1>
+        <p class="tagline">The cheapest fuel near you.</p>
+        <div class="card-actions"><a class="store-btn" href="https://play.google.com/store/apps/details?id=com.tankcompass.app">Download on Google Play</a><a class="store-btn" href="https://apps.apple.com/nl/app/tankcompass-fuel-prices/id6814000754">Download on the App Store</a></div>
+      </div>
+    </section>
+  </main>
+  <script>
+    (function () {
+      var ua = navigator.userAgent;
+      if (/Android/i.test(ua)) {
+        location.replace("https://play.google.com/store/apps/details?id=com.tankcompass.app");
+      } else if (/iPhone|iPad|iPod/i.test(ua)) {
+        var available = ["es","it","gb","dk","fr","nl","tr"];
+        var region = ((navigator.language || "").split("-")[1] || "").toLowerCase();
+        var station = (new URLSearchParams(location.search).get("c") || "").toLowerCase();
+        var country = [region, station].filter(function (c) { return available.indexOf(c) !== -1; })[0];
+        var url = "https://apps.apple.com/nl/app/tankcompass-fuel-prices/id6814000754";
+        location.replace(country ? url.replace("/nl/", "/" + country + "/") : url);
+      } else {
+        location.replace("../");
+      }
+    })();
+  </script>
+  <footer class="site-footer" id="contact">
+    <p><strong>E&amp;B Software</strong> is the app and game studio of Ersin Bölükbaş.</p>
+    <p>Questions or feedback? <a href="mailto:ersin.bolukbas@hotmail.com">ersin.bolukbas@hotmail.com</a></p>
+    <p class="muted">© 2026 E&amp;B Software · Ersin Bölükbaş</p>
+  </footer>
+</body>
+</html>
