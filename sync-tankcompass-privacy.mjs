@@ -1,4 +1,4 @@
-// Copies the TankCompass privacy policy (six languages) out of the app repository
+// Copies the TankCompass privacy policy (seven languages) out of the app repository
 // into content/tankcompass-privacy.html, which build.mjs turns into /tankcompass/privacy/.
 // Usage: node sync-tankcompass-privacy.mjs "<app repo>/docs/privacy-policy.html" && node build.mjs
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
@@ -6,7 +6,7 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const ROOT = dirname(fileURLToPath(import.meta.url));
-const LANGS = ["en", "tr", "es", "it", "da", "fr"];
+const LANGS = ["en", "tr", "es", "it", "da", "fr", "pt"];
 const source = process.argv[2];
 if (!source) {
   console.error('Usage: node sync-tankcompass-privacy.mjs "<app repo>/docs/privacy-policy.html"');
@@ -37,7 +37,7 @@ const blocks = articles.map(([, lang, body]) => {
   return `<article data-lang="${lang}" lang="${lang}">\n${text}\n</article>`;
 });
 
-const header = `<!-- TankCompass privacy policy, six languages. Source of truth: docs/privacy-policy.html in the TankCompass app repo.
+const header = `<!-- TankCompass privacy policy, seven languages. Source of truth: docs/privacy-policy.html in the TankCompass app repo.
      Refresh with: node sync-tankcompass-privacy.mjs <path to that file>, then node build.mjs.
      last-updated: ${updated} -->`;
 const out = join(ROOT, "content", "tankcompass-privacy.html");

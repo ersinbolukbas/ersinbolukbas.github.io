@@ -6,7 +6,7 @@ It introduces the apps and games and hosts their privacy policies.
 
 Apps:
 
-- TankCompass (fuel prices): `/tankcompass/`, privacy policy in six languages at `/tankcompass/privacy/`
+- TankCompass (fuel prices): `/tankcompass/`, privacy policy in seven languages at `/tankcompass/privacy/`
 
 Games:
 

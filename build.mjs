@@ -28,7 +28,7 @@ const APPS = [
       "TankCompass lists the fuel stations around you, sorted by distance or by price, so you can see at a glance where to fill up for less. Petrol, diesel, LPG and every other fuel a station actually sells.",
       "Prices come straight from official open data, refreshed through the day. Pick a station and your favorite navigation app takes you there.",
     ],
-    countries: ["Spain", "Italy", "United Kingdom", "Denmark", "France"],
+    countries: ["Spain", "Italy", "United Kingdom", "Denmark", "France", "Portugal"],
     features: [
       "Nearby stations sorted by distance or by price, with the cheapest one highlighted",
       "A map with a price tag on every station",
@@ -36,7 +36,7 @@ const APPS = [
       "Directions in Google Maps, Apple Maps, Waze or TomTom",
       "Favorites, and optional alerts when a favorite station lowers its price",
       "Search by brand or address",
-      "Six languages: English, Turkish, Spanish, Italian, Danish and French",
+      "Seven languages: English, Turkish, Spanish, Italian, Danish, French and Portuguese",
       "No account and no sign-up. Free, supported by ads",
     ],
     shots: [
@@ -54,6 +54,7 @@ const APPS = [
       ["United Kingdom", "Fuel Finder, Department for Energy Security and Net Zero (DESNZ)", "https://www.gov.uk/government/collections/fuel-finder"],
       ["Denmark", "Fuel retailers' public price APIs, required by the Konkurrence- og Forbrugerstyrelsen (KFST)", "https://kfst.dk/vejledninger/kfst/dansk/2025/20251216-vejledning-om-api-til-offentliggoerelse-af-prisoplysninger-for-motorbraendstof"],
       ["France", "prix-carburants, French government open data", "https://data.economie.gouv.fr/explore/dataset/prix-des-carburants-en-france-flux-instantane-v2/"],
+      ["Portugal", "Preços dos Combustíveis Online, Directorate-General for Energy and Geology (DGEG), mainland. Distances, rankings and alerts are calculated by TankCompass, not DGEG", "https://precoscombustiveis.dgeg.gov.pt/"],
     ],
   },
 ];
@@ -462,7 +463,7 @@ ${a.sources.map(([country, label, url]) => `        <li><strong>${esc(country)}:
   });
 }
 
-// ---------- TankCompass privacy policy (six languages, synced from the app repository) ----------
+// ---------- TankCompass privacy policy (seven languages, synced from the app repository) ----------
 {
   const a = APPS.find((x) => x.slug === "tankcompass");
   const source = readFileSync(join(ROOT, "content", "tankcompass-privacy.html"), "utf8").replace(/\r\n/g, "\n");
@@ -472,11 +473,11 @@ ${a.sources.map(([country, label, url]) => `        <li><strong>${esc(country)}:
     .trim()
     .replace(/<article data-lang="(?!en")/g, '<article hidden data-lang="')
     .replace(/^(?=.)/gm, "    ");
-  const languages = [["en", "English"], ["tr", "Türkçe"], ["es", "Español"], ["it", "Italiano"], ["da", "Dansk"], ["fr", "Français"]];
+  const languages = [["en", "English"], ["tr", "Türkçe"], ["es", "Español"], ["it", "Italiano"], ["da", "Dansk"], ["fr", "Français"], ["pt", "Português"]];
   page({
     path: `${a.slug}/privacy`,
     title: `Privacy Policy · ${a.title}`,
-    description: `Privacy policy for the mobile app ${a.title} by ${DEVELOPER}, in English, Turkish, Spanish, Italian, Danish and French.`,
+    description: `Privacy policy for the mobile app ${a.title} by ${DEVELOPER}, in English, Turkish, Spanish, Italian, Danish, French and Portuguese.`,
     accent: a.color,
     body: (up) => `  <main class="prose policy">
     <p class="crumb"><a href="${up}${a.slug}/">← ${esc(a.title)}</a></p>
