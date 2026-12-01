@@ -68,7 +68,7 @@ const GAMES = [
     appId: "com.ebsoftware.dotsandboxes",
     appStoreUrl: "https://apps.apple.com/app/dots-and-boxes-square-clash/id6820639833",
     color: "#F76C5E",
-    live: false,
+    live: true,
     tagline: "Connect the dots, claim the boxes.",
     about: [
       "The pen-and-paper classic, rebuilt for your phone. Draw a line between two dots; close a box and it is yours. Whoever owns the most boxes wins.",
@@ -89,7 +89,7 @@ const GAMES = [
     title: "Arrow Escape: Tap Unblock",
     appId: "com.ebsoftware.arrowescape",
     color: "#14B8A6",
-    live: false,
+    live: true,
     tagline: "Tap the arrows out in the right order.",
     about: [
       "Every arrow slides the way it points. Tap one with a clear path and it glides off the board; tap one that is blocked and it crashes, costing you a life.",
@@ -106,8 +106,9 @@ const GAMES = [
     name: "Block Harbor",
     title: "Block Harbor: Puzzle Town",
     appId: "com.ebsoftware.blockharbor",
+    appStoreUrl: "https://apps.apple.com/app/block-harbor-puzzle-town/id6822858392",
     color: "#137F6B",
-    live: false,
+    live: true,
     tagline: "Place blocks, build your seaside town.",
     about: [
       "A calm block puzzle with a town of your own at the end of it. Drag pieces onto the 8x8 board and fill rows and columns to clear them. Fill a line with a single color and it pays double.",
@@ -129,7 +130,7 @@ const GAMES = [
     title: "Arrowkeep: Archery & Puzzles",
     appId: "com.ebsoftware.arrowkeep",
     color: "#8A5A2E",
-    live: false,
+    live: true,
     tagline: "Free the arrows, hit the mark, build your keep.",
     about: [
       "Every arrow slides the way its head points. Tap them out in the right order to clear the board; send one into another and it crashes, costing a heart. Locked arrows wait for their keys, and portals send arrows across the board.",
@@ -158,7 +159,7 @@ const GAMES = [
     title: "Water Sort: Color Tube Puzzle",
     appId: "com.ebsoftware.watersort",
     color: "#EC4899",
-    live: false,
+    live: true,
     tagline: "Sort the colors into tubes.",
     about: [
       "Pour colored water from tube to tube until every tube holds a single color. You can only pour onto the same color, and only if there is room.",
